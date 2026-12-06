@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { DevelopmentGallery } from "@/components/development-gallery";
+import { withBasePath } from "@/lib/site-path";
 
 describe("DevelopmentGallery", () => {
   it("clearly labels concept placeholders and filters projects by format", async () => {
@@ -31,6 +32,6 @@ describe("DevelopmentGallery", () => {
     expect(dialog).not.toHaveTextContent(/80%|40%/);
     expect(
       screen.getByRole("link", { name: /聊聊合作/ }),
-    ).toHaveAttribute("href", "/contact/");
+    ).toHaveAttribute("href", withBasePath("/contact/"));
   });
 });
