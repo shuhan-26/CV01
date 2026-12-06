@@ -2,25 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navigation } from "@/lib/portfolio";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    const storedTheme = window.localStorage.getItem("portfolio-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setDark(storedTheme ? storedTheme === "dark" : prefersDark);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    window.localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
-  }, [dark]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -54,14 +42,6 @@ export function SiteHeader() {
         })}
       </nav>
       <div className="header-actions">
-        <button
-          className="icon-button theme-toggle"
-          type="button"
-          aria-label={dark ? "切换浅色主题" : "切换深色主题"}
-          onClick={() => setDark((value) => !value)}
-        >
-          {dark ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
         <Link className="header-cta" href="/contact/">
           合作联系 <ArrowUpRight size={15} />
         </Link>
