@@ -9,7 +9,7 @@ describe("DevelopmentGallery", () => {
     const user = userEvent.setup();
     render(<DevelopmentGallery />);
 
-    expect(screen.getAllByText("暂无公开剧照")).toHaveLength(7);
+    expect(screen.getAllByText("剧本筹备 · 影像待释出")).toHaveLength(7);
     expect(screen.getByRole("heading", { name: "《恰逢雨连天》" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("radio", { name: "电影" }));

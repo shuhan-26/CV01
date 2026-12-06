@@ -1447,7 +1447,7 @@ a:focus-visible {
   margin-top: 9px;
   padding: 5px 8px;
   background: color-mix(in srgb, var(--green-deep) 82%, transparent);
-  color: #b7c2ba;
+  color: #B8C7BE;
   font-size: 9px;
 }
 
@@ -2786,6 +2786,10 @@ a:focus-visible {
   pointer-events: none;
 }
 
+:root:not([data-theme="dark"]) .hero-spotlight {
+  opacity: 0.5;
+}
+
 .hero-copy,
 .hero-collage,
 .scroll-cue {
@@ -3085,7 +3089,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #b7c2ba;
+  color: #B8C7BE;
   font: 7px var(--mono);
   letter-spacing: 0.05em;
 }
@@ -3122,7 +3126,7 @@ a:focus-visible {
   padding: 0 1px 10px;
   border: 0;
   background: transparent;
-  color: #b7c2ba;
+  color: #B8C7BE;
   cursor: pointer;
   font-size: 9px;
   white-space: nowrap;
@@ -3152,7 +3156,7 @@ a:focus-visible {
 }
 
 .script-desk-panel-eyebrow {
-  color: #b7c2ba;
+  color: #B8C7BE;
   font: 8px var(--mono);
   letter-spacing: 0.08em;
 }
@@ -3194,7 +3198,7 @@ a:focus-visible {
 .script-story-tags > span {
   padding: 9px 11px;
   border: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
-  color: #b7c2ba;
+  color: #B8C7BE;
   font-size: 10px;
 }
 

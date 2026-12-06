@@ -100,14 +100,14 @@ export function DevelopmentGallery() {
                     <div
                       className="development-placeholder"
                       role="img"
-                      aria-label="概念视觉占位：暂无公开剧照"
+                      aria-label="概念视觉占位：剧本筹备 · 影像待释出"
                     >
                       <span className="placeholder-index">
                         {String(inDevelopment.indexOf(project) + 1).padStart(2, "0")}
                         <i> / CONCEPT</i>
                       </span>
                       <Sparkles className="placeholder-symbol" strokeWidth={1} />
-                      <span className="placeholder-label">暂无公开剧照</span>
+                      <span className="placeholder-label">剧本筹备 · 影像待释出</span>
                     </div>
                   )}
                   {project.image && (
