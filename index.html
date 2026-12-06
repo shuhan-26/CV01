@@ -178,7 +178,7 @@
         .paper-ink { fill: none; stroke: rgba(40,38,34,.68); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
         .quill-prompt { position: absolute; z-index: 3; right: 10px; bottom: 8px; color: var(--lime); font: 9px 'DM Mono', monospace; letter-spacing: .16em; opacity: .9; transition: opacity .3s ease; }
         .prompt-active { display: none; }
-        .quill-button:not(.is-writing) .scene-pen { animation: quill-idle 7s ease-in-out infinite; }
+        .quill-button:not(.is-writing) .scene-pen { animation: quill-idle 4.2s ease-in-out infinite; }
         .quill-button.is-writing .scene-pen { animation: quill-write 2.8s cubic-bezier(.45,.05,.55,.95) forwards; }
         .quill-button.is-writing .paper-ink { animation: ink-write 2.15s .2s cubic-bezier(.4,0,.2,1) forwards; }
         .quill-button.has-written .paper-ink { stroke-dashoffset: 0; }
@@ -186,9 +186,9 @@
         .quill-button.is-writing .prompt-active, .quill-button.has-written .prompt-active { display: inline; }
         @keyframes quill-idle {
           0%, 100% { transform: translate(0,0) rotate(0); }
-          25% { transform: translate(-1px,1px) rotate(-.7deg); }
-          50% { transform: translate(0,-2px) rotate(.5deg); }
-          75% { transform: translate(1px,1px) rotate(-.35deg); }
+          25% { transform: translate(-2px,2px) rotate(-2.4deg); }
+          50% { transform: translate(0,-2px) rotate(1.6deg); }
+          75% { transform: translate(2px,1px) rotate(-2deg); }
         }
         @keyframes quill-write {
           0% { transform: translate(0,0) rotate(0); }
