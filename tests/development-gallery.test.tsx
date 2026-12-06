@@ -25,9 +25,12 @@ describe("DevelopmentGallery", () => {
     await user.click(screen.getByRole("button", { name: "打开《追光者》项目档案" }));
 
     const dialog = screen.getByRole("dialog");
-    expect(dialog).toHaveTextContent("故事梗概暂不公开");
+    expect(dialog).toHaveTextContent("具体故事梗概暂不公开");
     expect(dialog).toHaveTextContent("军事悬疑 · 筹备制作中");
     expect(dialog).toHaveTextContent("项目阶段 · 非完成百分比");
     expect(dialog).not.toHaveTextContent(/80%|40%/);
+    expect(
+      screen.getByRole("link", { name: /聊聊合作/ }),
+    ).toHaveAttribute("href", "/contact/");
   });
 });

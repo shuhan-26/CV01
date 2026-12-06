@@ -69,7 +69,7 @@ export function WorkGallery() {
           {filteredWorks.map((work, index) => (
             <motion.article
               className="work-card"
-              key={work.title}
+              key={work.id}
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -80,7 +80,7 @@ export function WorkGallery() {
                   <motion.button
                     type="button"
                     className="work-art-trigger"
-                    aria-label={`查看${work.title}${["《零度极限》", "《公子倾城》", "《不败经典设计》"].includes(work.title) ? "创作手记" : "作品档案"}`}
+                    aria-label={`打开${work.title}作品档案`}
                     initial="idle"
                     whileHover="hover"
                     whileFocus="hover"
@@ -102,18 +102,16 @@ export function WorkGallery() {
                     <span className="work-category">
                       {categoryLabels[work.category]}
                     </span>
-                    {["《零度极限》", "《公子倾城》", "《不败经典设计》"].includes(work.title) && (
-                      <motion.span
-                        className="work-hover-prompt"
-                        variants={{
-                          idle: { opacity: 0, y: 8 },
-                          hover: { opacity: 1, y: 0 },
-                        }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        创作角色待补 · 查看创作手记
-                      </motion.span>
-                    )}
+                    <motion.span
+                      className="work-hover-prompt"
+                      variants={{
+                        idle: { opacity: 0, y: 8 },
+                        hover: { opacity: 1, y: 0 },
+                      }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      {work.story ? "展开故事档案" : "查看作品档案"}
+                    </motion.span>
                   </motion.button>
                 </WorkNoteDialog>
               </div>
@@ -121,7 +119,9 @@ export function WorkGallery() {
                 <div>
                   <h3>{work.title}</h3>
                   <p>{work.format}</p>
-                  <small>{work.note}</small>
+                  <small className={work.story ? "work-story-teaser" : undefined}>
+                    {work.story?.logline ?? work.note}
+                  </small>
                 </div>
                 <span
                   className="category-marker"

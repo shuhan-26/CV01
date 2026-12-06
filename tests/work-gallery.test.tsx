@@ -40,15 +40,20 @@ describe("WorkGallery", () => {
     );
   });
 
-  it("opens the selected work archive without inventing unpublished creative credits", async () => {
+  it("opens a work archive with its supplied logline and synopsis", async () => {
     const user = userEvent.setup();
     render(<WorkGallery />);
 
-    await user.click(screen.getByRole("button", { name: "查看《不败经典设计》创作手记" }));
+    await user.click(screen.getByRole("button", { name: "打开《瞧，一桥》作品档案" }));
 
     const dialog = screen.getByRole("dialog");
-    expect(dialog).toHaveTextContent("创作手记暂未公开");
-    expect(dialog).toHaveTextContent("中国青年出版社");
-    expect(dialog).toHaveTextContent("现有资料未标明该作品的具体担任职务");
+    expect(dialog).toHaveTextContent("LOGLINE · 一句话高概念");
+    expect(dialog).toHaveTextContent(
+      "65岁退休桥梁工程师与问题少年的一场跨省代驾",
+    );
+    expect(dialog).toHaveTextContent("SYNOPSIS · 详细剧情");
+    expect(dialog).toHaveTextContent("惠英红 饰");
+    expect(dialog).toHaveTextContent("跨代际公路");
+    expect(dialog).not.toHaveTextContent("待补");
   });
 });

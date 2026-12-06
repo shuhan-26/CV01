@@ -31,7 +31,7 @@ const careerPhases: CareerPhase[] = [
     startYear: 2009,
     endYear: 2015,
     description: "进入剧本编审与策划工作，拆解结构、梳理人物，让表达落在可执行的文本里。",
-    highlights: "剧本编审、文案策划与影视项目参与经历",
+    highlights: "剧本编审、文案策划；参与《双世宠妃》《双世宠妃2》《公子倾城》等剧集",
   },
   {
     id: "screen",
@@ -40,7 +40,7 @@ const careerPhases: CareerPhase[] = [
     startYear: 2015,
     endYear: 2025,
     description: "在电影、剧集项目中参与内容策划、开发和剧本统筹，让文本走向制作。",
-    highlights: "电影与剧集内容策划、项目开发及剧本统筹",
+    highlights: "电影与剧集内容策划、项目开发及剧本统筹；《零度极限》《瞧，一桥》《猪猪侠：超级赛车》",
   },
 ];
 

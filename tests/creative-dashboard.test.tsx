@@ -16,7 +16,7 @@ describe("CreativeDashboard", () => {
 
     await user.click(screen.getByRole("button", { name: /2009 — 2015/ }));
     expect(document.querySelector(".career-phase-detail")).toHaveTextContent(
-      "剧本编审、文案策划与影视项目参与经历",
+      "参与《双世宠妃》《双世宠妃2》《公子倾城》等剧集",
     );
 
     await user.click(screen.getByRole("button", { name: /剧集，收录 5 项/ }));

@@ -152,13 +152,13 @@ export function DevelopmentGallery() {
             <Dialog.Close className="project-dialog-close" aria-label="关闭项目档案">
               <X size={18} />
             </Dialog.Close>
-            <span className="eyebrow">项目档案 · 保密开发</span>
+            <span className="eyebrow">项目档案 · 开发状态</span>
             <Dialog.Title>{selectedProject.title}</Dialog.Title>
             <Dialog.Description className="project-dialog-description">
-              故事梗概暂不公开。为尊重项目保密阶段，此处仅呈现现有公开资料中的题材与状态。
+              具体故事梗概暂不公开。这里仅呈现项目类型、现有开发阶段与题材线索。
             </Dialog.Description>
             <div className="project-dialog-status">
-              <span>资料所示状态</span>
+              <span>项目类型与开发状态</span>
               <strong>{selectedProject.format}</strong>
             </div>
             <div className="project-dialog-status">
@@ -187,6 +187,14 @@ export function DevelopmentGallery() {
               </ol>
             </div>
             <Dialog.Close className="button button-dark">返回项目</Dialog.Close>
+            <div className="project-dialog-contact">
+              <span>有合适的合作方向？</span>
+              <Dialog.Close asChild>
+                <a className="button button-dark" href={withBasePath("/contact/")}>
+                  聊聊合作 <ArrowUpRight size={15} />
+                </a>
+              </Dialog.Close>
+            </div>
           </Dialog.Content>
         )}
       </Dialog.Portal>

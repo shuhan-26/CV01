@@ -4,6 +4,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, PenLine } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { TextReveal } from "@/components/text-reveal";
 import { CreativeDashboard } from "@/components/creative-dashboard";
+import { ActionClapper, HeroSpotlight } from "@/components/hero-interactions";
+import { SceneNavigation } from "@/components/scene-navigation";
 import { WorkNoteDialog } from "@/components/work-note-dialog";
 import { inDevelopment, works } from "@/lib/portfolio";
 import { withBasePath } from "@/lib/site-path";
@@ -13,7 +15,9 @@ const featuredWorks = [works[0], works[4], works[9]];
 export default function HomePage() {
   return (
     <main id="top">
+      <SceneNavigation />
       <section className="home-hero page-width">
+        <HeroSpotlight />
         <div className="hero-copy">
           <p className="eyebrow">
             <span className="live-dot" /> 郭姝涵 · 编剧 / 故事策划
@@ -32,9 +36,7 @@ export default function HomePage() {
             从纪录片、剧本编审，到电影与剧集开发。我关心人物如何做出选择，也在意一个故事如何一步步成为作品。
           </p>
           <div className="hero-actions">
-            <Link className="button button-dark" href="/works/">
-              看看作品 <ArrowRight size={16} />
-            </Link>
+            <ActionClapper targetId="scene-01" />
             <Link className="quiet-link" href="/experience/">
               认识我的创作路径 <ArrowUpRight size={15} />
             </Link>
@@ -75,12 +77,12 @@ export default function HomePage() {
           <span className="collage-side-note">FILM · SERIES · WORDS</span>
         </Reveal>
 
-        <a className="scroll-cue" href="#story">
+        <a className="scroll-cue" href="#scene-01">
           <span>继续阅读</span> <ArrowDown size={14} />
         </a>
       </section>
 
-      <section className="story-section section-pad" id="story">
+      <section className="story-section section-pad" id="scene-01">
         <div className="page-width">
           <Reveal className="section-intro">
             <p className="eyebrow">01 / 一条故事的路径</p>
@@ -131,7 +133,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="selected-section section-pad">
+      <section className="selected-section section-pad" id="scene-02">
         <div className="page-width">
           <Reveal className="section-heading">
             <div>
@@ -144,12 +146,12 @@ export default function HomePage() {
           </Reveal>
           <div className="featured-grid">
             {featuredWorks.map((work, index) => (
-              <Reveal className={`featured-card featured-card-${index + 1}`} key={work.title} delay={index * 0.08}>
+              <Reveal className={`featured-card featured-card-${index + 1}`} key={work.id} delay={index * 0.08}>
                 <WorkNoteDialog work={work}>
                   <button
                     type="button"
                     className="featured-art"
-                    aria-label={`查看${work.title}创作手记`}
+                    aria-label={`打开${work.title}作品档案`}
                   >
                     {work.image && (
                       <Image
@@ -162,8 +164,12 @@ export default function HomePage() {
                     <span className="featured-type">
                       {work.category === "film" ? "电影" : work.category === "series" ? "剧集" : "出版"}
                     </span>
-                    <span className="featured-credit">创作角色 · 公开资料待补</span>
-                    <span className="featured-note-prompt">查看创作手记</span>
+                    <span className="featured-credit">
+                      {work.story?.genre ?? work.note}
+                    </span>
+                    <span className="featured-note-prompt">
+                      {work.story ? "展开故事档案" : "查看作品档案"}
+                    </span>
                     <ArrowUpRight size={17} />
                   </button>
                 </WorkNoteDialog>
@@ -183,7 +189,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="in-motion-section section-pad">
+      <section className="in-motion-section section-pad" id="scene-03">
         <div className="page-width in-motion-inner">
           <Reveal className="in-motion-copy">
             <p className="eyebrow">03 / 正在发生</p>
@@ -215,7 +221,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-contact section-pad">
+      <section className="home-contact section-pad" id="scene-04">
         <Reveal className="page-width contact-banner">
           <p className="eyebrow">04 / 一起聊聊</p>
           <h2>下一个故事，<em>也许从一次对话开始。</em></h2>

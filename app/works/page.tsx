@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ScriptDesk } from "@/components/script-desk";
 import { WorkGallery } from "@/components/work-gallery";
 
 export const metadata: Metadata = {
   title: "作品经历",
-  description: "电影、剧集与出版作品选录。可按作品类别筛选，并查看作品档案分类图表。",
+  description:
+    "以剧本工作台切换高概念、故事梗概与类型标签，浏览电影、剧集和出版作品档案。",
 };
 
 export default function WorksPage() {
@@ -22,6 +24,7 @@ export default function WorksPage() {
           院线电影、剧集与出版作品，记录不同阶段的创作与合作。
         </p>
       </header>
+      <ScriptDesk />
       <WorkGallery />
       <div className="page-next">
         <span>故事仍在继续</span>
