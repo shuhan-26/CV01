@@ -33,11 +33,17 @@
         }
 
         .page-shell { overflow: hidden; }
-        .site-header { height: 76px; border-bottom: 1px solid var(--line); }
+        .site-header { max-width: 1440px; height: 76px; padding: 0 clamp(28px, 4vw, 64px); border-bottom: 1px solid var(--line); }
         .brand { font-family: var(--serif); letter-spacing: .08em; }
         .brand span { background: var(--collage-green); color: var(--paper); border-radius: 0; transform: rotate(-7deg); }
-        .nav-link, .header-contact, .text-link, .social-links a, .site-footer a { font-family: 'DM Mono', monospace; letter-spacing: .03em; }
-        .header-contact { border-radius: 0; border-color: var(--ink); }
+        .nav-link, .text-link, .social-links a, .site-footer a { font-family: 'DM Mono', monospace; letter-spacing: .03em; }
+        .main-nav { gap: clamp(16px, 2.2vw, 32px); margin-left: auto; }
+        .nav-link { position: relative; opacity: .76; transition: color .25s ease, opacity .25s ease; }
+        .nav-link::after { position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: var(--lime); content: ''; transform: scaleX(0); transform-origin: right; transition: transform .3s ease; }
+        .nav-link:hover, .nav-link.is-active { color: var(--lime); opacity: 1; }
+        .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); transform-origin: left; }
+        .header-actions { margin-left: 28px; gap: 0; }
+        .theme-toggle { color: var(--muted); font-size: 17px; }
         .hero { position: relative; min-height: 790px; padding-top: 84px; padding-bottom: 95px; }
         .hero::before { content: 'A LIFE IN STORIES'; position: absolute; top: 29px; right: 5%; color: var(--collage-green); font: italic 14px 'Playfair Display', serif; transform: rotate(-6deg); }
         .hero-copy { position: relative; z-index: 2; }
@@ -95,26 +101,15 @@
         .contact-stamp { color: var(--collage-green); font-family: 'Playfair Display', serif; }
         .site-footer { border-top: 1px solid var(--line); }
 
-        .space-home { position: relative; min-height: 790px; max-width: 1440px; margin: 0 auto; padding: 58px 40px 24px; overflow: hidden; }
-        .space-intro { position: relative; z-index: 4; max-width: 330px; margin: 28px auto 0; color: var(--muted); text-align: center; font: 13px/1.9 'Noto Sans SC', sans-serif; }
-        .space-map { position: relative; max-width: 1050px; height: 420px; margin: 12px auto 0; }
-        .space-map::before { content: 'CREATIVE ARCHIVE / 01—04'; position: absolute; top: 22px; left: 50%; color: var(--muted); font: 9px 'DM Mono', monospace; letter-spacing: .17em; transform: translateX(-50%) rotate(-4deg); }
-        .space-node { position: absolute; z-index: 3; display: flex; flex-direction: column; justify-content: center; width: 215px; height: 145px; padding: 20px; color: var(--ink); text-decoration: none; background: rgba(238,236,228,.84); border: 1px solid rgba(32,37,30,.35); box-shadow: 8px 10px 0 rgba(89,102,74,.14); transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s ease; }
-        .space-node:hover { z-index: 5; background: var(--lime); box-shadow: 12px 15px 0 rgba(32,37,30,.18); transform: translateY(-9px) rotate(0deg) !important; }
-        .space-node .node-number { color: var(--collage-green); font: 11px 'DM Mono', monospace; }
-        .space-node b { margin-top: 13px; font: 22px var(--serif); letter-spacing: -.05em; }
-        .space-node small { margin-top: 9px; color: var(--muted); font: 9px 'DM Mono', monospace; letter-spacing: .08em; }
-        .space-node i { position: absolute; right: 20px; bottom: 20px; color: var(--collage-green); font: 20px 'Playfair Display', serif; font-style: normal; }
-        .node-work { left: 7%; top: 58px; transform: rotate(-6deg); }
-        .node-works { right: 7%; top: 58px; transform: rotate(5deg); }
-        .node-development { left: 13%; bottom: 0; transform: rotate(4deg); }
-        .node-contact { right: 13%; bottom: 0; transform: rotate(-5deg); }
-        .map-thread { position: absolute; z-index: 1; height: 1px; background: var(--lime); transform-origin: left center; box-shadow: 0 0 0 4px rgba(213,216,63,.13); }
-        .thread-one { width: 620px; left: 20%; top: 215px; transform: rotate(24deg); }
-        .thread-two { width: 620px; left: 20%; top: 215px; transform: rotate(-24deg); }
-        .map-dot { position: absolute; z-index: 2; top: 206px; left: calc(50% - 9px); width: 18px; height: 18px; background: var(--lime); border: 4px solid var(--collage-green); border-radius: 50%; box-shadow: 0 0 0 8px rgba(213,216,63,.15); }
-        .space-home .portfolio-bottom { position: relative; z-index: 4; }
-        .space-home + .marquee-band { margin-top: 0; }
+        .space-home { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; column-gap: clamp(28px, 5vw, 76px); position: relative; min-height: calc(100svh - 76px); max-width: 1440px; margin: 0 auto; padding: 46px clamp(32px, 6vw, 92px); }
+        .home-copy { grid-column: 1; grid-row: 1; align-self: center; }
+        .space-intro { position: relative; z-index: 4; max-width: 440px; margin: 31px 0 0; color: var(--muted); text-align: left; font: 15px/2 'Noto Sans SC', sans-serif; }
+        .space-home .portfolio-title { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+        .space-home .portfolio-title small { order: -1; margin: 0 0 26px; font-size: 10px; letter-spacing: .16em; }
+        .space-home .portfolio-title .script-word { font-size: clamp(64px, 7vw, 104px); transform: none; }
+        .space-home .portfolio-title strong { font-size: clamp(54px, 5.7vw, 82px); }
+        .space-home .portfolio-bottom { justify-content: flex-start; margin: 38px 0 0; color: var(--muted); font-size: 10px; }
+        .space-home .portfolio-bottom p { margin: 0; }
         .content-section { min-height: 860px; scroll-margin-top: 76px; }
         .experience-section, .projects-section, .development-section { position: relative; }
         .experience-section::before, .projects-section::before, .development-section::before { content: '← BACK TO MAP'; position: absolute; top: 58px; right: max(40px, calc((100vw - 1200px) / 2)); color: var(--collage-green); font: 9px 'DM Mono', monospace; letter-spacing: .1em; }
@@ -159,23 +154,74 @@
         .portfolio-bottom a { padding: 11px 17px; border: 1px solid var(--collage-green); color: var(--collage-green); text-decoration: none; }
         .portfolio-bottom a span { margin-left: 20px; font-size: 16px; }
 
+        :root {
+          --ink: #e9e3d2;
+          --paper: #101718;
+          --muted: #9da7a1;
+          --line: rgba(233, 227, 210, .18);
+          --lime: #c2a66b;
+          --collage-green: #758a7a;
+        }
+
+        body { background-color: var(--paper); background-image: radial-gradient(rgba(194,166,107,.12) .55px, transparent .55px), linear-gradient(135deg, rgba(255,255,255,.018), transparent 38%); background-size: 14px 14px, 100% 100%; }
+        body.dark { --paper: #090d0e; --ink: #f2eddf; --muted: #abb3ad; }
+        .site-header { background: rgba(16,23,24,.92); backdrop-filter: blur(14px); }
+        .brand span { background: var(--lime); color: #101718; }
+        .hero::before, .portfolio-title, .eyebrow, .node-number, .contact-stamp, .back-link { color: var(--lime); }
+        .portfolio-title strong { color: var(--ink); }
+        .portfolio-title small, .space-intro, .portfolio-bottom { color: var(--muted); }
+        .portfolio-title .script-word { color: var(--lime); }
+        .quill-stage { grid-column: 2; grid-row: 1; position: relative; z-index: 4; width: min(100%, 700px); margin: 0 auto; }
+        .quill-button { position: relative; display: block; width: 100%; aspect-ratio: 850 / 800; margin: 0 auto; padding: 0; border: 0; background: transparent; cursor: pointer; }
+        .quill-scene { display: block; width: 100%; height: 100%; overflow: visible; }
+        .scene-pen { transform-box: fill-box; transform-origin: 94% 95%; will-change: transform; }
+        .paper-ink { fill: none; stroke: rgba(40,38,34,.68); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+        .quill-prompt { position: absolute; z-index: 3; right: 10px; bottom: 8px; color: var(--lime); font: 9px 'DM Mono', monospace; letter-spacing: .16em; opacity: .9; transition: opacity .3s ease; }
+        .prompt-active { display: none; }
+        .quill-button:not(.is-writing) .scene-pen { animation: quill-idle 7s ease-in-out infinite; }
+        .quill-button.is-writing .scene-pen { animation: quill-write 2.8s cubic-bezier(.45,.05,.55,.95) forwards; }
+        .quill-button.is-writing .paper-ink { animation: ink-write 2.15s .2s cubic-bezier(.4,0,.2,1) forwards; }
+        .quill-button.has-written .paper-ink { stroke-dashoffset: 0; }
+        .quill-button.is-writing .prompt-idle, .quill-button.has-written .prompt-idle { display: none; }
+        .quill-button.is-writing .prompt-active, .quill-button.has-written .prompt-active { display: inline; }
+        @keyframes quill-idle {
+          0%, 100% { transform: translate(0,0) rotate(0); }
+          25% { transform: translate(-1px,1px) rotate(-.7deg); }
+          50% { transform: translate(0,-2px) rotate(.5deg); }
+          75% { transform: translate(1px,1px) rotate(-.35deg); }
+        }
+        @keyframes quill-write {
+          0% { transform: translate(0,0) rotate(0); }
+          18% { transform: translate(0,0) rotate(-1.5deg); }
+          38% { transform: translate(2px,1px) rotate(1deg); }
+          60% { transform: translate(4px,2px) rotate(-1deg); }
+          82% { transform: translate(6px,3px) rotate(.7deg); }
+          100% { transform: translate(6px,3px) rotate(0); }
+        }
+        @keyframes ink-write {
+          to { stroke-dashoffset: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .quill-button:not(.is-writing) .scene-pen { animation: none; }
+          .quill-button.is-writing .scene-pen { animation: none; transform: translate(6px,3px); }
+          .quill-button.is-writing .paper-ink, .quill-button.has-written .paper-ink { animation: none; stroke-dashoffset: 0; }
+        }
+        .marquee-band { background: #758a7a; color: #101718; }
+        .marquee-track span { color: var(--lime); }
+
         @media (max-width: 760px) {
-          .space-home { min-height: 900px; padding: 52px 20px 28px; }
-          .space-intro { font-size: 12px; }
-          .space-map { height: 590px; margin-top: 25px; }
-          .space-node { width: 155px; height: 155px; padding: 16px; }
-          .space-node b { margin-top: 10px; font-size: 18px; }
-          .space-node small { font-size: 7px; }
-          .space-node i { right: 14px; bottom: 14px; }
-          .node-work { left: 0; top: 95px; }
-          .node-works { right: 0; top: 95px; }
-          .node-development { left: 0; bottom: 35px; }
-          .node-contact { right: 0; bottom: 35px; }
-          .thread-one { width: 370px; left: 13%; top: 300px; transform: rotate(39deg); }
-          .thread-two { width: 370px; left: 13%; top: 300px; transform: rotate(-39deg); }
-          .map-dot { top: 291px; }
-          .space-home .portfolio-bottom { font-size: 8px; }
+          .space-home { min-height: auto; grid-template-columns: minmax(0, 1fr); padding: 64px 24px 44px; }
+          .home-copy, .quill-stage { grid-column: 1; }
+          .home-copy { grid-row: 1; }
+          .space-home .portfolio-title small { margin-bottom: 20px; font-size: 9px; }
+          .space-home .portfolio-title .script-word { font-size: clamp(58px, 14vw, 78px); }
+          .space-home .portfolio-title strong { font-size: clamp(48px, 11vw, 66px); }
+          .space-intro { max-width: 390px; margin-top: 24px; font-size: 13px; line-height: 1.9; }
+          .space-home .portfolio-bottom { margin-top: 27px; font-size: 9px; }
           .space-home .portfolio-bottom span { display: none; }
+          .quill-stage { grid-row: 2; width: min(100%, 430px); margin: 20px auto 0; }
+          .quill-button { top: 0; }
+          .quill-prompt { right: 4px; bottom: 4px; }
           .experience-section::before, .projects-section::before, .development-section::before { top: 31px; right: 20px; }
           .experience-section::after, .projects-section::after, .development-section::after { top: 45px; right: 20px; }
           .development-grid { grid-template-columns: 1fr; margin-top: 45px; }
@@ -199,6 +245,7 @@
           .orbit-b { width: 390px; height: 230px; left: 0; top: 240px; }
           .portfolio-bottom { font-size: 8px; gap: 10px; }
           .portfolio-bottom p:last-child { display: none; }
+          .space-home .portfolio-bottom p { display: block; }
           .hero { padding-top: 62px; min-height: auto; }
           .hero::before { top: 18px; right: 20px; }
           h1 { font-size: 54px; }
@@ -214,8 +261,7 @@
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="#home" aria-label="返回首页"><span>郭</span> 郭姝涵</a>
-        <nav class="main-nav" aria-label="履历空间导航">
-          <a class="nav-link is-active" href="#home">首页</a>
+        <nav class="main-nav" aria-label="个人主页导航">
           <a class="nav-link" href="experience.html">工作经历</a>
           <a class="nav-link" href="works.html">作品经历</a>
           <a class="nav-link" href="development.html">项目开发中</a>
@@ -223,23 +269,27 @@
         </nav>
         <div class="header-actions">
           <button class="icon-button theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
-          <a class="header-contact" href="contact.html">找到我 <span>↗</span></a>
           <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
         </div>
       </header>
 
       <main id="top">
         <section class="space-home" id="home">
-          <div class="portfolio-title reveal"><span class="script-word">a life</span><strong>in stories</strong><small>郭姝涵 · SCREENWRITER / STORY CONSULTANT</small></div>
-          <p class="space-intro reveal">欢迎进入我的创作空间。<br />沿着四个入口，认识我的工作、作品、正在发生的故事，以及找到我的方式。</p>
-          <div class="space-map reveal reveal-delay">
-            <a class="space-node node-work" href="experience.html"><span class="node-number">01</span><b>工作经历</b><small>WORK HISTORY</small><i>↗</i></a>
-            <a class="space-node node-works" href="works.html"><span class="node-number">02</span><b>作品经历</b><small>SELECTED WORKS</small><i>↗</i></a>
-            <a class="space-node node-development" href="development.html"><span class="node-number">03</span><b>项目开发中</b><small>IN DEVELOPMENT</small><i>↗</i></a>
-            <a class="space-node node-contact" href="contact.html"><span class="node-number">04</span><b>找到我</b><small>GET IN TOUCH</small><i>↗</i></a>
-            <div class="map-thread thread-one"></div><div class="map-thread thread-two"></div><div class="map-dot"></div>
+          <div class="home-copy">
+            <div class="portfolio-title reveal"><small>郭姝涵 · SCREENWRITER / STORY CONSULTANT</small><span class="script-word">a life</span><strong>in stories</strong></div>
+            <p class="space-intro reveal">欢迎进入我的创作空间。<br />沿着文字与影像，认识我的工作、作品，以及正在发生的故事。</p>
+            <div class="portfolio-bottom reveal"><p>电影学硕士 / 编剧 / 内容策划 / 翻译</p></div>
           </div>
-          <div class="portfolio-bottom reveal"><p>电影学硕士 / 编剧 / 内容策划 / 翻译</p><span>SELECT AN AREA TO ENTER</span></div>
+          <div class="quill-stage reveal">
+            <button class="quill-button" type="button" aria-label="点击鹅毛笔书写">
+              <svg class="quill-scene" viewBox="320 120 850 800" aria-hidden="true">
+                <image href="assets/paper-cutout.png" x="320" y="120" width="850" height="800" />
+                <path class="paper-ink" pathLength="1" d="M751 609C755 611 759 614 763 616" />
+                <image class="scene-pen" href="assets/pen-cutout.png" x="300" y="125" width="480" height="510" />
+              </svg>
+              <span class="quill-prompt"><span class="prompt-idle">TAP TO WRITE</span><span class="prompt-active">A STORY BEGINS</span></span>
+            </button>
+          </div>
         </section>
 
       </main>

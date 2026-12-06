@@ -62,3 +62,16 @@ document.querySelector('.copy-button')?.addEventListener('click', async (event) 
     window.location.href = `mailto:${email}`;
   }
 });
+
+const quillButton = document.querySelector('.quill-button');
+let writingTimer;
+quillButton?.addEventListener('click', () => {
+  window.clearTimeout(writingTimer);
+  quillButton.classList.remove('is-writing', 'has-written');
+  void quillButton.offsetWidth;
+  quillButton.classList.add('is-writing');
+  writingTimer = window.setTimeout(() => {
+    quillButton.classList.remove('is-writing');
+    quillButton.classList.add('has-written');
+  }, 3000);
+});
