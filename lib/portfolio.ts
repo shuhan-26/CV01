@@ -162,9 +162,12 @@ export type DevelopmentProject = {
   format: string;
   themes: string;
   visual: string;
+  phase: DevelopmentPhase;
   image?: string;
   imageAlt?: string;
 };
+
+export type DevelopmentPhase = "writing" | "preparation" | "filming" | "showcase";
 
 export const inDevelopment: DevelopmentProject[] = [
   {
@@ -173,6 +176,7 @@ export const inDevelopment: DevelopmentProject[] = [
     format: "军事悬疑 · 筹备制作中",
     themes: "故事 / 动作 / 悬疑",
     visual: "searchlight",
+    phase: "preparation",
   },
   {
     title: "《恰逢雨连天》",
@@ -182,6 +186,7 @@ export const inDevelopment: DevelopmentProject[] = [
     image: "/images/when-rain-meets.jpg",
     imageAlt: "《恰逢雨连天》项目图片",
     visual: "rain",
+    phase: "filming",
   },
   {
     title: "《爱的就是你》",
@@ -189,6 +194,7 @@ export const inDevelopment: DevelopmentProject[] = [
     format: "科幻爱情 · 筹备制作中",
     themes: "爱情 / 未来 / 选择",
     visual: "orbit",
+    phase: "preparation",
   },
   {
     title: "《扑克》",
@@ -196,6 +202,7 @@ export const inDevelopment: DevelopmentProject[] = [
     format: "悬疑剧情 · 筹备制作中",
     themes: "博弈 / 风险 / 真相",
     visual: "cards",
+    phase: "preparation",
   },
   {
     title: "《寂然无声》",
@@ -203,6 +210,7 @@ export const inDevelopment: DevelopmentProject[] = [
     format: "剧情片 · 入围 2022 FIRST 影展，获“上狮·新力量”奖",
     themes: "FIRST / 沉默 / 人性",
     visual: "silence",
+    phase: "showcase",
   },
   {
     title: "《山河在》",
@@ -210,6 +218,7 @@ export const inDevelopment: DevelopmentProject[] = [
     format: "悬疑战争年代 · 创作中",
     themes: "历史 / 悬疑 / 记忆",
     visual: "mountain",
+    phase: "writing",
   },
   {
     title: "《你好，中校先生》",
@@ -217,6 +226,7 @@ export const inDevelopment: DevelopmentProject[] = [
     format: "剧集 · 创作中",
     themes: "人物 / 剧集 / 情感",
     visual: "letters",
+    phase: "writing",
   },
   {
     title: "《猎爱人》",
@@ -224,6 +234,7 @@ export const inDevelopment: DevelopmentProject[] = [
     format: "现代剧情 · 剧本写作中",
     themes: "当代 / 剧情 / 写作",
     visual: "city",
+    phase: "writing",
   },
 ];
 

@@ -39,4 +39,16 @@ describe("WorkGallery", () => {
       "展示 2 项作品",
     );
   });
+
+  it("opens the selected work archive without inventing unpublished creative credits", async () => {
+    const user = userEvent.setup();
+    render(<WorkGallery />);
+
+    await user.click(screen.getByRole("button", { name: "查看《不败经典设计》创作手记" }));
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent("创作手记暂未公开");
+    expect(dialog).toHaveTextContent("中国青年出版社");
+    expect(dialog).toHaveTextContent("现有资料未标明该作品的具体担任职务");
+  });
 });

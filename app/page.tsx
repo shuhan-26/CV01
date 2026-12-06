@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, PenLine } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import { experiences, inDevelopment, works } from "@/lib/portfolio";
+import { TextReveal } from "@/components/text-reveal";
+import { CreativeDashboard } from "@/components/creative-dashboard";
+import { WorkNoteDialog } from "@/components/work-note-dialog";
+import { inDevelopment, works } from "@/lib/portfolio";
 import { withBasePath } from "@/lib/site-path";
 
 const featuredWorks = [works[0], works[4], works[9]];
@@ -16,9 +19,14 @@ export default function HomePage() {
             <span className="live-dot" /> 郭姝涵 · 编剧 / 故事策划
           </p>
           <h1>
-            让故事从纸上，
-            <br />
-            <em>走到观众面前。</em>
+            <span className="hero-title-line">
+              <TextReveal>让故事从纸上，</TextReveal>
+            </span>
+            <span className="hero-title-line">
+              <TextReveal delay={0.14}>
+                <em>走到观众面前。</em>
+              </TextReveal>
+            </span>
           </h1>
           <p className="hero-description">
             从纪录片、剧本编审，到电影与剧集开发。我关心人物如何做出选择，也在意一个故事如何一步步成为作品。
@@ -74,7 +82,7 @@ export default function HomePage() {
 
       <section className="story-section section-pad" id="story">
         <div className="page-width">
-          <div className="section-intro">
+          <Reveal className="section-intro">
             <p className="eyebrow">01 / 一条故事的路径</p>
             <h2>
               从现实的观察，
@@ -84,9 +92,9 @@ export default function HomePage() {
             <p className="section-lede">
               我的工作始终围绕同一个问题：怎样把复杂的生活，整理成一个值得讲述的故事。
             </p>
-          </div>
+          </Reveal>
           <div className="story-steps">
-            <Reveal className="story-step">
+            <Reveal className="story-step" delay={0.04}>
               <span className="step-index">A</span>
               <div>
                 <span className="step-kicker">观察 · 纪录片</span>
@@ -95,7 +103,7 @@ export default function HomePage() {
               </div>
               <span className="step-period">2003 — 2009</span>
             </Reveal>
-            <Reveal className="story-step">
+            <Reveal className="story-step" delay={0.12}>
               <span className="step-index">B</span>
               <div>
                 <span className="step-kicker">打磨 · 剧本编审</span>
@@ -104,7 +112,7 @@ export default function HomePage() {
               </div>
               <span className="step-period">2009 — 2015</span>
             </Reveal>
-            <Reveal className="story-step">
+            <Reveal className="story-step" delay={0.2}>
               <span className="step-index">C</span>
               <div>
                 <span className="step-kicker">开发 · 电影与剧集</span>
@@ -114,6 +122,9 @@ export default function HomePage() {
               <span className="step-period">2015 — 2025</span>
             </Reveal>
           </div>
+          <Reveal delay={0.12}>
+            <CreativeDashboard />
+          </Reveal>
           <Link className="text-arrow" href="/experience/">
             查看完整经历 <ArrowRight size={15} />
           </Link>
@@ -122,7 +133,7 @@ export default function HomePage() {
 
       <section className="selected-section section-pad">
         <div className="page-width">
-          <div className="section-heading">
+          <Reveal className="section-heading">
             <div>
               <p className="eyebrow">02 / 作品选读</p>
               <h2>每一种媒介，<em>都是一种讲法。</em></h2>
@@ -130,22 +141,32 @@ export default function HomePage() {
             <Link className="text-arrow desktop-only" href="/works/">
               浏览全部作品 <ArrowRight size={15} />
             </Link>
-          </div>
+          </Reveal>
           <div className="featured-grid">
             {featuredWorks.map((work, index) => (
-              <Reveal className={`featured-card featured-card-${index + 1}`} key={work.title}>
-                <Link href="/works/" className="featured-art">
-                  {work.image && (
-                    <Image
-                      src={withBasePath(work.image)}
-                      alt={work.imageAlt ?? ""}
-                      fill
-                      sizes="(max-width: 760px) 90vw, 33vw"
-                    />
-                  )}
-                  <span>{work.category === "film" ? "电影" : work.category === "series" ? "剧集" : "出版"}</span>
-                  <ArrowUpRight size={17} />
-                </Link>
+              <Reveal className={`featured-card featured-card-${index + 1}`} key={work.title} delay={index * 0.08}>
+                <WorkNoteDialog work={work}>
+                  <button
+                    type="button"
+                    className="featured-art"
+                    aria-label={`查看${work.title}创作手记`}
+                  >
+                    {work.image && (
+                      <Image
+                        src={withBasePath(work.image)}
+                        alt={work.imageAlt ?? ""}
+                        fill
+                        sizes="(max-width: 760px) 90vw, 33vw"
+                      />
+                    )}
+                    <span className="featured-type">
+                      {work.category === "film" ? "电影" : work.category === "series" ? "剧集" : "出版"}
+                    </span>
+                    <span className="featured-credit">创作角色 · 公开资料待补</span>
+                    <span className="featured-note-prompt">查看创作手记</span>
+                    <ArrowUpRight size={17} />
+                  </button>
+                </WorkNoteDialog>
                 <div className="featured-caption">
                   <div>
                     <h3>{work.title}</h3>
@@ -164,7 +185,7 @@ export default function HomePage() {
 
       <section className="in-motion-section section-pad">
         <div className="page-width in-motion-inner">
-          <div className="in-motion-copy">
+          <Reveal className="in-motion-copy">
             <p className="eyebrow">03 / 正在发生</p>
             <h2>
               有些故事，
@@ -177,15 +198,17 @@ export default function HomePage() {
             <Link className="button button-outline" href="/development/">
               走进开发现场 <ArrowRight size={16} />
             </Link>
-          </div>
+          </Reveal>
           <div className="project-index" aria-label="开发中项目选摘">
             {inDevelopment.slice(0, 4).map((project, index) => (
-              <Link className="project-index-row" href="/development/" key={project.title}>
-                <span>0{index + 1}</span>
-                <strong>{project.title}</strong>
-                <small>{project.category === "film" ? "电影" : "剧集"}</small>
-                <ArrowUpRight size={15} />
-              </Link>
+              <Reveal key={project.title} delay={index * 0.06}>
+                <Link className="project-index-row" href="/development/">
+                  <span>0{index + 1}</span>
+                  <strong>{project.title}</strong>
+                  <small>{project.category === "film" ? "电影" : "剧集"}</small>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </Reveal>
             ))}
             <span className="index-footnote">部分项目因创作阶段原因，暂不公开影像资料。</span>
           </div>
@@ -193,13 +216,13 @@ export default function HomePage() {
       </section>
 
       <section className="home-contact section-pad">
-        <div className="page-width contact-banner">
+        <Reveal className="page-width contact-banner">
           <p className="eyebrow">04 / 一起聊聊</p>
           <h2>下一个故事，<em>也许从一次对话开始。</em></h2>
           <Link className="button button-light" href="/contact/">
             联系郭姝涵 <ArrowUpRight size={16} />
           </Link>
-        </div>
+        </Reveal>
       </section>
     </main>
   );

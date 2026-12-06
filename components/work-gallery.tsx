@@ -12,6 +12,7 @@ import {
 } from "@/lib/portfolio";
 import { withBasePath } from "@/lib/site-path";
 import { WorkDistributionChart } from "@/components/work-distribution-chart";
+import { WorkNoteDialog } from "@/components/work-note-dialog";
 
 type WorkFilter = "all" | WorkCategory;
 
@@ -75,22 +76,46 @@ export function WorkGallery() {
               transition={{ duration: 0.3, delay: Math.min(index * 0.025, 0.2) }}
             >
               <div className="work-art">
-                {work.image ? (
-                  <Image
-                    src={withBasePath(work.image)}
-                    alt={work.imageAlt ?? ""}
-                    fill
-                    sizes="(max-width: 720px) 100vw, (max-width: 1040px) 50vw, 33vw"
-                  />
-                ) : (
-                  <div className="work-art-placeholder" aria-hidden="true">
-                    <span>作品图像未提供</span>
-                    <strong>{work.title}</strong>
-                  </div>
-                )}
-                <span className="work-category">
-                  {categoryLabels[work.category]}
-                </span>
+                <WorkNoteDialog work={work}>
+                  <motion.button
+                    type="button"
+                    className="work-art-trigger"
+                    aria-label={`查看${work.title}${["《零度极限》", "《公子倾城》", "《不败经典设计》"].includes(work.title) ? "创作手记" : "作品档案"}`}
+                    initial="idle"
+                    whileHover="hover"
+                    whileFocus="hover"
+                    whileTap={{ scale: 0.99 }}
+                  >
+                    {work.image ? (
+                      <Image
+                        src={withBasePath(work.image)}
+                        alt={work.imageAlt ?? ""}
+                        fill
+                        sizes="(max-width: 720px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                      />
+                    ) : (
+                      <div className="work-art-placeholder" aria-hidden="true">
+                        <span>作品图像未提供</span>
+                        <strong>{work.title}</strong>
+                      </div>
+                    )}
+                    <span className="work-category">
+                      {categoryLabels[work.category]}
+                    </span>
+                    {["《零度极限》", "《公子倾城》", "《不败经典设计》"].includes(work.title) && (
+                      <motion.span
+                        className="work-hover-prompt"
+                        variants={{
+                          idle: { opacity: 0, y: 8 },
+                          hover: { opacity: 1, y: 0 },
+                        }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        创作角色待补 · 查看创作手记
+                      </motion.span>
+                    )}
+                  </motion.button>
+                </WorkNoteDialog>
               </div>
               <div className="work-card-copy">
                 <div>

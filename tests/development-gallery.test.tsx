@@ -17,4 +17,17 @@ describe("DevelopmentGallery", () => {
     expect(screen.getByRole("heading", { name: "《寂然无声》" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "《恰逢雨连天》" })).not.toBeInTheDocument();
   });
+
+  it("opens a project dossier with a qualitative stage indicator and confidentiality note", async () => {
+    const user = userEvent.setup();
+    render(<DevelopmentGallery />);
+
+    await user.click(screen.getByRole("button", { name: "打开《追光者》项目档案" }));
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent("故事梗概暂不公开");
+    expect(dialog).toHaveTextContent("军事悬疑 · 筹备制作中");
+    expect(dialog).toHaveTextContent("项目阶段 · 非完成百分比");
+    expect(dialog).not.toHaveTextContent(/80%|40%/);
+  });
 });
